@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+outputs/*/checkpoint/
+outputs/*/tokenizer/
+outputs/pilot/
+outputs/main/
+outputs/dummy/train.jsonl
+outputs/dummy/val.jsonl
+outputs/dummy/test.jsonl
+outputs/dummy/test_shuffled.jsonl
+outputs/dummy/preds/

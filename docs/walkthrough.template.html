@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immunology Model Training Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one reading column with numbered pipeline stages; wide exhibits (prompts, tables) break out and scroll on their own. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #17212b;
+  --ink-2: #55636f;
+  --line: #d9dfe5;
+  --accent: #0b6e7c;
+  --accent-wash: #e2f1f3;
+  --mark: #fff1c2;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --good: #0aac23;
+  --warn: #b97700;
+  --font-display: "IBM Plex Sans Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #11181e; --surface: #18222a; --ink: #e8eef2; --ink-2: #9aa9b5; --line: #2b3944;
+    --accent: #5cc4d2; --accent-wash: #16343a; --mark: #4a3d0c; --series-1: #338ced; --series-2: #e76624;
+    --good: #0aac23; --warn: #e0a22a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #11181e; --surface: #18222a; --ink: #e8eef2; --ink-2: #9aa9b5; --line: #2b3944;
+  --accent: #5cc4d2; --accent-wash: #16343a; --mark: #4a3d0c; --series-1: #338ced; --series-2: #e76624;
+  --good: #0aac23; --warn: #e0a22a;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font-body); }
+main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 96px; }
+header.top { display: grid; gap: 14px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+h1 { font: 600 2.3rem/1.1 var(--font-display); margin: 0; text-wrap: balance; letter-spacing: .005em; }
+h2 { font: 600 1.55rem/1.2 var(--font-display); margin: 0; text-wrap: balance; }
+h3 { font: 600 1rem/1.3 var(--font-body); margin: 0; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--accent); }
+.lede { font-size: 1.1rem; color: var(--ink-2); }
+.notice { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--warn); padding: 12px 16px; border-radius: 4px; max-width: 78ch; }
+.notice strong { font-weight: 600; }
+section { display: grid; gap: 16px; padding: 40px 0 0; }
+.stage { display: flex; align-items: baseline; gap: 12px; }
+.stage .n { font: 500 .8rem/1 var(--font-mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 3px; padding: 4px 6px; flex: none; }
+.muted { color: var(--ink-2); }
+.small { font-size: .875rem; }
+code, .mono { font-family: var(--font-mono); font-size: .86em; }
+code { background: var(--accent-wash); padding: 1px 5px; border-radius: 3px; }
+
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.flow a { display: grid; gap: 4px; align-content: start; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px; padding: 12px; text-decoration: none; color: inherit; }
+.flow a:hover, .flow a:focus-visible { border-color: var(--accent); outline: none; }
+.flow .k { font: 500 .72rem/1 var(--font-mono); color: var(--accent); }
+.flow .t { font-weight: 600; line-height: 1.25; }
+.flow .v { font: 600 1.25rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.flow .d { font-size: .8rem; color: var(--ink-2); line-height: 1.35; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .875rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+th { font-weight: 600; color: var(--ink-2); font-size: .78rem; text-transform: none; background: var(--surface); position: sticky; top: 0; }
+td.num, th.num { text-align: right; }
+td.wrap { white-space: normal; min-width: 220px; }
+tr:last-child td { border-bottom: 0; }
+.bar { display: inline-block; height: 8px; border-radius: 0 4px 4px 0; background: var(--series-1); vertical-align: middle; margin-right: 6px; }
+.pill { display: inline-block; font-size: .72rem; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); color: var(--ink-2); }
+.pill.train { border-color: var(--good); color: var(--ink); }
+.pill.gate { border-color: var(--warn); color: var(--ink); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { font: 500 .82rem/1 var(--font-body); padding: 7px 11px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.chips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+pre { margin: 0; font: 400 .78rem/1.55 var(--font-mono); white-space: pre; padding: 14px 16px; }
+pre.wrap { white-space: pre-wrap; word-break: break-word; }
+.prompt { display: grid; }
+.block { display: grid; grid-template-columns: 170px minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.block:last-child { border-bottom: 0; }
+.block .side { padding: 14px 14px; border-right: 1px solid var(--line); display: grid; gap: 6px; align-content: start; }
+.block .side b { font: 600 .82rem/1.2 var(--font-mono); color: var(--accent); }
+.block .side span { font-size: .8rem; color: var(--ink-2); line-height: 1.4; }
+.block .body { min-width: 0; overflow-x: auto; }
+.block.answer .body pre { background: var(--mark); }
+@media (max-width: 640px) { .block { grid-template-columns: 1fr; } .block .side { border-right: 0; border-bottom: 1px dashed var(--line); padding-bottom: 8px; } }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.pad { padding: 16px; display: grid; gap: 10px; }
+ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 72ch; }
+.tokens { padding: 14px 16px; font: 400 .8rem/2.1 var(--font-mono); word-break: break-word; }
+.tokens span { padding: 2px 1px; border-radius: 2px; }
+.tokens span.a { background: var(--mark); outline: 1px solid var(--warn); }
+.tokens span.c { color: var(--ink-2); }
+.probs { display: grid; gap: 4px; }
+.probrow { display: grid; grid-template-columns: minmax(120px, 34%) 1fr 52px; gap: 8px; align-items: center; font-size: .82rem; }
+.probrow .track { height: 10px; background: var(--accent-wash); border-radius: 0 4px 4px 0; }
+.probrow .fill { height: 10px; background: var(--series-1); border-radius: 0 4px 4px 0; }
+.probrow.truth .lab { font-weight: 600; }
+.probrow .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.turn { padding: 14px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.turn:last-child { border-bottom: 0; }
+.legend { display: flex; gap: 16px; font-size: .82rem; color: var(--ink-2); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 18px; height: 2px; vertical-align: middle; margin-right: 6px; }
+.chartwrap { position: relative; padding: 14px 16px 8px; }
+svg text { font-family: var(--font-body); font-size: 11px; fill: var(--ink-2); }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 6px 9px; font-size: .78rem; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+.tip b { font-weight: 600; }
+details summary { cursor: pointer; font-size: .85rem; color: var(--accent); padding: 8px 16px; }
+footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: .85rem; }
+@media (prefers-reduced-motion: no-preference) { .flow a { transition: border-color .15s; } }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <h1>Immunology model training walkthrough</h1>
+  <p class="lede">How claims become questions, how the questions become a training set, and how a fine-tuned model is scored. Every number and prompt on this page comes from one run of the repository on synthetic data.</p>
+  <div class="notice"><strong>Read this first.</strong> The claims are invented, and the model trained here is a tiny stand-in with random starting weights, used to prove the code runs. Qwen3.5 4B has not been fine-tuned yet. Nothing below is evidence about real-world accuracy.</div>
+</header>
+
+<section id="overview">
+  <div class="stage"><h2>The pipeline in eight steps</h2></div>
+  <p>Each step is one module in <code>src/imm</code>. The counts are from the dummy run.</p>
+  <nav class="flow" id="flow" aria-label="Pipeline steps"></nav>
+</section>
+
+<section id="data">
+  <div class="stage"><span class="n">1</span><h2>Synthetic claims that look like LAAD</h2></div>
+  <p>The generator gives every HCP hidden habits (how readily they start advanced therapy, which classes they favour, how quickly they adopt a launch) and every plan a hidden formulary. Those habits are the signal the tasks are meant to recover.</p>
+  <p>Below are raw rows for one patient. A rejected first fill and its later paid fill are two rows with the same <code>rx_id</code>, and a refill has <code>fill_nbr</code> above zero.</p>
+  <div class="two">
+    <div class="card scroll"><table id="rawrx"></table></div>
+    <div class="card scroll"><table id="rawdx"></table></div>
+  </div>
+</section>
+
+<section id="derive">
+  <div class="stage"><span class="n">2</span><h2>From claims to decision visits</h2></div>
+  <p>A decision visit is a day an in-scope HCP has a Dx claim for the patient, joined to prescriptions written that day with <code>fill_nbr = 0</code>. Each prescription or in-office administration gets a tag from history alone: a start, a switch, a renewal, a dose change.</p>
+  <p>Most visits change nothing, which is why sampling matters later. The stored label for a visit is always the full set of its events.</p>
+  <div class="two">
+    <div class="card scroll"><table id="actions"></table></div>
+    <div class="card scroll"><table id="multi"></table></div>
+  </div>
+</section>
+
+<section id="prompt">
+  <div class="stage"><span class="n">3</span><h2>One prompt, block by block</h2></div>
+  <p>This is a real training example: a visit chain. The context is rendered once, then the visit outcome is asked as a sequence of questions, each seeing the true answers before it. Highlighted lines are the only text the loss is computed on.</p>
+  <div class="card prompt" id="chain"></div>
+  <h3>The same anchor in other views</h3>
+  <p>The same visit is rendered differently across examples so the model cannot lean on one part of the input. Name dropout replaces every brand and molecule with its attributes, which is how an unseen drug can be scored.</p>
+  <div class="chips" id="viewchips" role="group" aria-label="Context view"></div>
+  <div class="card scroll"><pre id="viewtext"></pre></div>
+</section>
+
+<section id="tasks">
+  <div class="stage"><span class="n">4</span><h2>Every task gets a card before anything is rendered</h2></div>
+  <p id="taskintro"></p>
+  <p>Labelling is cheap because no prompt is built. The card shows how many anchors are eligible and how common the positive answer is. A yes/no task below the gate is kept for evaluation only.</p>
+  <div class="chips" id="famchips" role="group" aria-label="Task family"></div>
+  <div class="card scroll" style="max-height: 520px; overflow-y: auto;"><table id="cards"></table></div>
+  <p class="small muted">Prevalence is the share of eligible training anchors whose answer is the positive one. For multiple-choice tasks the card shows the most common answer and its share instead.</p>
+</section>
+
+<section id="sample">
+  <div class="stage"><span class="n">5</span><h2>Sampling: evaluation sets first, then a budget per task</h2></div>
+  <ul class="plain">
+    <li>Validation and test sets are drawn at natural prevalence before any training sampling, and never resampled.</li>
+    <li>Training examples per task are proportional to the family weight times the square root of eligible anchors, with a floor.</li>
+    <li>A yes/no task under 5% prevalence keeps every positive and nine negatives per positive. The keep rate is stored and undone at scoring time.</li>
+    <li>Splits are by date, and an example belongs to a split only if its whole label window ends inside it. One in ten HCPs and one in ten patients never appear in training.</li>
+  </ul>
+  <div class="card scroll"><table id="alloc"></table></div>
+</section>
+
+<section id="leak">
+  <div class="stage"><span class="n">6</span><h2>The leakage test earns its keep</h2></div>
+  <p id="leaktext"></p>
+  <p>While building this repository the test failed three times, each time on a real leak that reading the code had not caught:</p>
+  <ul class="plain">
+    <li>The HCP summary counted patients on advanced therapy using prescriptions written before the index date whose first claim arrived after it.</li>
+    <li>The patient header said "first seen 0 days ago" for a new patient, which reveals that the first claim is on the index day.</li>
+    <li>When a patient had no prior claims, the plan was taken from their first future claim.</li>
+  </ul>
+  <p>All three are fixed. The two tasks with hand-built contexts (G1, G7) are not covered by the test yet.</p>
+</section>
+
+<section id="train">
+  <div class="stage"><span class="n">7</span><h2>Training: the loss sees only the answer</h2></div>
+  <p>The prompt is written as ChatML by the code itself, so training and scoring use identical text and no thinking block is ever produced. Tokens of the answer and its end marker carry loss weight 1; every other token carries 0.</p>
+  <div class="card"><div class="tokens" id="mask"></div></div>
+  <p class="small muted">A short knowledge-task example, tokenized. Highlighted tokens are the ones the model is trained to produce.</p>
+  <p>The first tenth of training draws 60% of its examples from the grounding, continuation and knowledge families, so the model learns to read the format before it is asked to predict.</p>
+  <div class="card">
+    <div class="pad" style="padding-bottom:0">
+      <h3 id="losstitle">Loss on answer tokens during the smoke run</h3>
+      <div class="legend"><span><i style="background:var(--series-1)"></i>Training batches</span><span><i style="background:var(--series-2)"></i>Validation set</span></div>
+    </div>
+    <div class="chartwrap"><svg id="loss" width="100%" viewBox="0 0 760 280" role="img" aria-label="Training and validation loss by step"></svg><div class="tip" id="losstip"></div></div>
+    <details><summary>Show the values as a table</summary><div class="scroll"><table id="losstable"></table></div></details>
+  </div>
+  <p id="smokenote" class="small muted"></p>
+</section>
+
+<section id="score">
+  <div class="stage"><span class="n">8</span><h2>Scoring: a probability from one token</h2></div>
+  <p>Every answer starts with a single decision token: Yes, No or an option letter. The score is the softmax over just those candidate tokens at the position where the answer begins. One forward pass scores every turn of a chain.</p>
+  <p>Below is a real test chain scored by the smoke model. The bold row is what actually happened.</p>
+  <div class="card" id="scored"></div>
+  <p>For a task trained with negatives downsampled at keep rate r, the served probability is corrected with logit(p) + ln r before calibration.</p>
+</section>
+
+<section id="eval">
+  <div class="stage"><h2>Evaluation: every number beside its prevalence and its baseline</h2></div>
+  <p>Each task is compared with four simple baselines: overall prevalence, prevalence within specialty, indication and treatment stage, the HCP's own past rate shrunk toward that, and a history rule where one exists (the plan's paid rate, the patient's last interval, last period's count).</p>
+  <div class="notice">The smoke model column is a pipeline check. A model this small, trained for minutes, learns answer formats and some base rates and little else, so it trails the baselines on most rows. Rows it scored are compared on the examples short enough for it to read (under 1,280 tokens), which makes n small and the numbers noisy.</div>
+  <div class="card scroll" style="max-height: 560px; overflow-y: auto;"><table id="results"></table></div>
+  <h3>HCP-shuffle test</h3>
+  <p id="senstext"></p>
+  <div class="card scroll"><table id="sens"></table></div>
+</section>
+
+<section id="next">
+  <div class="stage"><h2>Moving to Qwen3.5 4B</h2></div>
+  <p>The training and scoring code is written for it but has not been run against it. Check these before the first run:</p>
+  <ul class="plain">
+    <li><code>&lt;|im_start|&gt;</code> and <code>&lt;|im_end|&gt;</code> must each be one token in the Qwen tokenizer. The loader stops if they are not.</li>
+    <li>Yes, No and the letters A to L must each begin with a different token. The scorer stops if they do not.</li>
+    <li>The model card lists the model as image-text-to-text. The loader tries the causal-LM class first, then that one.</li>
+    <li>Measure real token counts before choosing batch size. The pilot config allows 12,000 tokens per example.</li>
+    <li>The training loop is single-process. Wrap it for multi-GPU before the main run.</li>
+  </ul>
+  <div class="card scroll"><pre>python -m imm.build    --config configs/national.yaml        # your data, same six tables
+python tests/test_leakage.py configs/national.yaml
+python -m imm.train    --config configs/train_pilot.yaml     # LoRA pilot
+python -m imm.score    --config configs/train_pilot.yaml --split test --name pilot
+python -m imm.evaluate --config configs/national.yaml --split test --model pilot --ci</pre></div>
+</section>
+
+<footer id="foot"></footer>
+</main>
+
+<script id="payload" type="application/json">/*DATA*/</script>
+<script>
+const D = JSON.parse(document.getElementById("payload").textContent);
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n == null ? '' : Number(n).toLocaleString('en-US');
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const FAM = {A: 'Visit outcome', B: 'Treatment choice', C: 'Access and fulfilment', D: 'Patient forward-looking', K: 'Patient journey and operations', E: 'HCP forward-looking', L: 'Commercial and field operations', G: 'Comparative', F: 'HCP characterization', H: 'Timeline comprehension', I: 'Sequence continuation', J: 'Domain knowledge'};
+
+function table(node, cols, rows) {
+  node.textContent = '';
+  const thead = el('thead'), tr = el('tr');
+  cols.forEach(c => tr.appendChild(el('th', c.num ? {class: 'num'} : {}, c.label)));
+  thead.appendChild(tr); node.appendChild(thead);
+  const tb = el('tbody');
+  rows.forEach(r => {
+    const row = el('tr');
+    cols.forEach(c => {
+      const td = el('td', {class: (c.num ? 'num ' : '') + (c.wrap ? 'wrap' : '')});
+      const v = c.render ? c.render(r) : r[c.key];
+      if (v instanceof Node) td.appendChild(v); else td.textContent = v == null ? '' : v;
+      row.appendChild(td);
+    });
+    tb.appendChild(row);
+  });
+  node.appendChild(tb);
+}
+
+// overview
+const steps = [
+  ['01', 'Synthetic claims', fmt(D.data.rx_rows + D.data.dx_rows), 'claim rows for ' + fmt(D.data.patients) + ' patients', '#data'],
+  ['02', 'Decision visits', fmt(D.data.decision_visits), 'visits with ' + D.data.in_scope_hcps + ' in-scope HCPs', '#derive'],
+  ['03', 'Prompt blocks', Math.round(D.chars.train.mean / 100) / 10 + 'K', 'characters per example on average', '#prompt'],
+  ['04', 'Label every anchor', fmt(D.candidates), 'candidate examples, ' + D.variants + ' task variants', '#tasks'],
+  ['05', 'Sample', fmt(D.counts.train), 'training examples; ' + fmt(D.counts.test) + ' test', '#sample'],
+  ['06', 'Leakage test', D.leak.checked ? fmt(D.leak.checked) : 'pass', 'contexts re-rendered, ' + D.leak.failed + ' mismatches', '#leak'],
+  ['07', 'Train', fmt(D.smoke.steps), 'steps of the smoke model', '#train'],
+  ['08', 'Score and evaluate', fmt(D.smoke.scored), 'test answers scored from logits', '#score'],
+];
+steps.forEach(s => { const a = el('a', {href: s[4]}); a.append(el('span', {class: 'k'}, s[0]), el('span', {class: 't'}, s[1]), el('span', {class: 'v'}, s[2]), el('span', {class: 'd'}, s[3])); $('flow').appendChild(a); });
+
+// raw rows
+table($('rawrx'), ['rx_id', 'rx_written_dt', 'service_dt', 'product', 'fill_nbr', 'status', 'plan_id'].map(k => ({label: k, key: k})), D.raw_rx);
+table($('rawdx'), ['service_dt', 'hcp_id', 'pos', 'dx_codes', 'px_codes'].map(k => ({label: k, key: k})), D.raw_dx);
+
+// actions and multi-event
+const maxAct = Math.max(...D.actions.map(a => a.n)), totAct = D.actions.reduce((s, a) => s + a.n, 0);
+table($('actions'), [
+  {label: 'Main action of the visit', key: 'action'},
+  {label: 'Visits', num: true, render: r => fmt(r.n)},
+  {label: 'Share', render: r => { const w = el('span'); w.append(el('span', {class: 'bar', style: 'width:' + Math.max(2, 120 * r.n / maxAct) + 'px'}), document.createTextNode((100 * r.n / totAct).toFixed(1) + '%')); return w; }},
+], D.actions);
+table($('multi'), [
+  {label: 'Events on one visit', key: 'what'},
+  {label: 'None', num: true, key: 'c0'}, {label: 'One', num: true, key: 'c1'}, {label: 'Two or more', num: true, key: 'c2'},
+], D.multi);
+
+// chain prompt
+const NOTES = {
+  system: ['system', 'Fixed for every example. States the answer contract.'],
+  '[CONTEXT]': ['[CONTEXT]', 'The only absolute date. Carries market drift and how recent the data is.'],
+  '[HCP]': ['[HCP]', 'OneKey attributes and a 12-month summary, computed as of the day before index.'],
+  '[HCP_VISITS]': ['[HCP_VISITS]', 'Example decisions with other patients: half most recent, half most similar.'],
+  '[PATIENT]': ['[PATIENT]', 'Timeline in days before index, refills collapsed, then a pre-computed state line.'],
+  '[PLAN]': ['[PLAN]', 'What this plan has paid for recently. Gives a pseudonymous plan ID meaning.'],
+  '[QUESTION]': ['[QUESTION]', 'The task. Options are shuffled per example.'],
+};
+function addBlock(parent, name, note, text, cls) {
+  const b = el('div', {class: 'block ' + (cls || '')}), side = el('div', {class: 'side'}), body = el('div', {class: 'body'});
+  side.append(el('b', {}, name), el('span', {}, note));
+  body.appendChild(el('pre', {}, text));
+  b.append(side, body); parent.appendChild(b);
+}
+(function () {
+  const root = $('chain');
+  D.chain.messages.forEach((m, i) => {
+    if (m.role === 'system') return addBlock(root, ...NOTES.system, m.content);
+    if (m.role === 'assistant') return addBlock(root, 'answer', 'Loss is computed here only.', m.content, 'answer');
+    m.content.split(/\n\n(?=\[)/).forEach(part => {
+      const key = (part.match(/^\[[A-Z_]+\]/) || ['[QUESTION]'])[0];
+      const n = NOTES[key] || [key, ''];
+      addBlock(root, n[0], i > 1 && key === '[QUESTION]' ? 'Next step of the chain. Sees the answers above.' : n[1], part);
+    });
+  });
+})();
+
+// views
+const VIEW_LABEL = {full: 'Full', no_exemplars: 'No example visits', patient_only: 'Patient only', summary_dropout: 'Summary dropout', name_dropout: 'Name dropout', lagged: 'Full, 21-day data lag'};
+Object.keys(D.views).forEach((k, i) => {
+  const b = el('button', {type: 'button', 'aria-pressed': i === 0 ? 'true' : 'false'}, VIEW_LABEL[k] || k);
+  b.addEventListener('click', () => { [...$('viewchips').children].forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); $('viewtext').textContent = D.views[k]; });
+  $('viewchips').appendChild(b);
+});
+$('viewtext').textContent = D.views[Object.keys(D.views)[0]];
+
+// task cards
+$('taskintro').textContent = 'This repository implements ' + D.coverage.implemented + ' of the ' + D.coverage.total + ' tasks in the methods doc, at least one from every family and every answer type. With horizons that makes ' + D.cards.length + ' task variants.';
+let fam = 'All';
+function renderCards() {
+  const rows = D.cards.filter(c => fam === 'All' || c.family === fam);
+  table($('cards'), [
+    {label: 'Task', render: r => r.task + (r.horizon ? ' @' + r.horizon + 'd' : '')},
+    {label: 'What it asks', key: 'name', wrap: true},
+    {label: 'Answer', key: 'answer'},
+    {label: 'Eligible (train)', num: true, render: r => fmt(r.n_train)},
+    {label: 'Positives', num: true, render: r => r.answer === 'BIN' ? fmt(r.pos_train) : ''},
+    {label: 'Prevalence or top answer', render: r => {
+      const w = el('span');
+      if (r.answer === 'BIN' && r.prev_train != null) { w.append(el('span', {class: 'bar', style: 'width:' + Math.max(2, 100 * r.prev_train) + 'px'}), document.createTextNode((100 * r.prev_train).toFixed(1) + '%')); }
+      else if (r.top_label && r.answer !== 'GEN') { w.textContent = 'most common: ' + r.top_label + ' ' + Math.round(100 * r.top_label_share) + '%'; }
+      return w; }},
+    {label: 'Test prevalence', num: true, render: r => (r.answer !== 'BIN' || r.prev_test == null) ? '' : (100 * r.prev_test).toFixed(1) + '%'},
+    {label: 'Status', render: r => el('span', {class: 'pill ' + (r.status === 'train' ? 'train' : 'gate')}, r.status === 'train' ? 'trains' : 'evaluation only')},
+  ], rows);
+}
+['All', ...Object.keys(FAM)].forEach((f, i) => {
+  const b = el('button', {type: 'button', 'aria-pressed': i === 0 ? 'true' : 'false', title: FAM[f] || 'All families'}, f === 'All' ? 'All' : f + ' · ' + FAM[f]);
+  b.addEventListener('click', () => { fam = f; [...$('famchips').children].forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); renderCards(); });
+  $('famchips').appendChild(b);
+});
+renderCards();
+
+// allocation
+table($('alloc'), [
+  {label: 'Family', render: r => r.family === 'chain' ? 'A · Visit chains (multi-turn)' : r.family + ' · ' + FAM[r.family]},
+  {label: 'Tasks trained', num: true, key: 'tasks'},
+  {label: 'Eligible anchors', num: true, render: r => fmt(r.eligible)},
+  {label: 'Training examples', num: true, render: r => fmt(r.sampled)},
+  {label: 'Share of training set', render: r => { const w = el('span'); w.append(el('span', {class: 'bar', style: 'width:' + Math.max(2, 4 * r.share) + 'px'}), document.createTextNode(r.share.toFixed(1) + '%')); return w; }},
+  {label: 'Lowest negative keep rate', num: true, render: r => r.min_keep < 1 ? r.min_keep.toFixed(2) : ''},
+], D.alloc);
+
+$('leaktext').textContent = 'A prompt must be reproducible from data that stops at its cutoff date. The test reloads the claims with every row on or after the cutoff removed, re-renders the context, and requires a byte-for-byte match. In this run it re-rendered ' + fmt(D.leak.checked) + ' contexts at ' + D.leak.cutoffs + ' cutoff dates with ' + D.leak.failed + ' mismatches.';
+
+// token mask
+D.mask.tokens.forEach((t, i) => $('mask').appendChild(el('span', {class: D.mask.weights[i] ? 'a' : 'c'}, t)));
+
+// loss chart
+(function () {
+  const svg = $('loss'), NS = 'http://www.w3.org/2000/svg', W = 760, H = 280, m = {l: 44, r: 96, t: 10, b: 30};
+  const log = D.log, xs = log.map(r => r.step), xmax = Math.max(...xs), ymax = Math.ceil(Math.max(...log.map(r => r.loss)));
+  const X = s => m.l + (W - m.l - m.r) * s / xmax, Y = v => m.t + (H - m.t - m.b) * (1 - v / ymax);
+  const add = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
+  for (let v = 0; v <= ymax; v += ymax > 4 ? 2 : 1) { add('line', {x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: 'var(--line)', 'stroke-width': 1}); add('text', {x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end'}, v); }
+  for (let s = 0; s <= xmax; s += 100) add('text', {x: X(s), y: H - 8, 'text-anchor': 'middle'}, s === 0 ? 'step 0' : s);
+  const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join(' ');
+  const tr = log.map(r => [r.step, r.loss]), va = log.filter(r => r.val_loss != null).map(r => [r.step, r.val_loss]);
+  add('path', {d: path(tr), fill: 'none', stroke: 'var(--series-1)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'});
+  add('path', {d: path(va), fill: 'none', stroke: 'var(--series-2)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'});
+  va.forEach(p => add('circle', {cx: X(p[0]), cy: Y(p[1]), r: 4, fill: 'var(--series-2)', stroke: 'var(--surface)', 'stroke-width': 2}));
+  const lt = tr[tr.length - 1], lv = va[va.length - 1];
+  const gap = Math.abs(Y(lt[1]) - Y(lv[1])) < 14 ? 14 : 0, tHigher = lt[1] > lv[1];
+  add('text', {x: X(lt[0]) + 10, y: Y(lt[1]) + 4 + (gap ? (tHigher ? -7 : 7) : 0), style: 'fill:var(--ink)'}, 'Train ' + lt[1].toFixed(2));
+  add('text', {x: X(lv[0]) + 10, y: Y(lv[1]) + 4 + (gap ? (tHigher ? 7 : -7) : 0), style: 'fill:var(--ink)'}, 'Validation ' + lv[1].toFixed(2));
+  const cross = add('line', {y1: m.t, y2: H - m.b, stroke: 'var(--ink-2)', 'stroke-width': 1, visibility: 'hidden'});
+  const tip = $('losstip');
+  svg.addEventListener('pointermove', ev => {
+    const box = svg.getBoundingClientRect(), sx = (ev.clientX - box.left) * W / box.width;
+    let best = log[0]; log.forEach(r => { if (Math.abs(X(r.step) - sx) < Math.abs(X(best.step) - sx)) best = r; });
+    cross.setAttribute('x1', X(best.step)); cross.setAttribute('x2', X(best.step)); cross.setAttribute('visibility', 'visible');
+    tip.textContent = '';
+    tip.append(el('div', {class: 'muted'}, 'Step ' + best.step), el('b', {}, best.loss.toFixed(3)), document.createTextNode(' train'));
+    if (best.val_loss != null) { tip.append(el('br'), el('b', {}, best.val_loss.toFixed(3)), document.createTextNode(' validation')); }
+    tip.style.display = 'block';
+    const px = X(best.step) * box.width / W;
+    tip.style.left = Math.min(px + 28, box.width - 150) + 'px'; tip.style.top = '24px';
+  });
+  svg.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); tip.style.display = 'none'; });
+  table($('losstable'), [{label: 'Step', num: true, key: 'step'}, {label: 'Train loss', num: true, render: r => r.loss.toFixed(3)}, {label: 'Validation loss', num: true, render: r => r.val_loss == null ? '' : r.val_loss.toFixed(3)}], log);
+})();
+$('smokenote').textContent = 'Smoke model: ' + fmt(D.smoke.params) + ' parameters, ' + D.smoke.layers + ' layers, a ' + fmt(D.smoke.vocab) + '-token vocabulary trained on the examples. ' + fmt(D.smoke.train_examples) + ' examples under ' + fmt(D.smoke.max_len) + ' tokens, ' + D.smoke.steps + ' steps at batch size ' + D.smoke.batch + ', ' + Math.round(D.smoke.seconds / 60) + ' minutes on two CPU cores.';
+
+// scored chain
+(function () {
+  const root = $('scored');
+  D.scored.turns.forEach(t => {
+    const box = el('div', {class: 'turn'});
+    box.appendChild(el('div', {class: 'small'}, t.task + ' · ' + t.question));
+    const probs = el('div', {class: 'probs'});
+    t.labels.forEach((lab, i) => {
+      const row = el('div', {class: 'probrow' + (i === t.y_index ? ' truth' : '')});
+      const track = el('div', {class: 'track'}); track.appendChild(el('div', {class: 'fill', style: 'width:' + (100 * t.probs[i]).toFixed(1) + '%'}));
+      row.append(el('div', {class: 'lab', title: lab}, lab + (i === t.y_index ? ' (actual)' : '')), track, el('div', {class: 'num'}, (100 * t.probs[i]).toFixed(0) + '%'));
+      probs.appendChild(row);
+    });
+    box.appendChild(probs); root.appendChild(box);
+  });
+})();
+
+// results
+const M = 'smoke';
+table($('results'), [
+  {label: 'Task', key: 'task'}, {label: 'Answer', key: 'answer'}, {label: 'Test n', num: true, render: r => fmt(r.n)},
+  {label: 'Prevalence', num: true, render: r => r.prevalence == null ? '' : (100 * r.prevalence).toFixed(1) + '%'},
+  {label: 'Metric', key: 'metric'},
+  {label: 'Best baseline', render: r => r.best_baseline ? r.best_baseline.replace('_', ' ') : ''},
+  {label: 'Baseline', num: true, render: r => r.best_baseline_value == null ? '' : r.best_baseline_value.toFixed(3)},
+  {label: 'Smoke model', num: true, render: r => r.model_value == null ? '' : r.model_value.toFixed(3)},
+  {label: 'Log-loss skill', num: true, render: r => r.skill == null ? '' : (r.skill > 0 ? '+' : '') + r.skill.toFixed(2)},
+], D.results);
+$('senstext').textContent = 'The HCP blocks of ' + fmt(D.sens_n) + ' visit-anchored test examples were replaced with those of a random same-specialty HCP. A model that uses the HCP gets worse when the HCP is wrong; a model that ignores it does not move. This is the number to watch from the first Qwen pilot. The smoke model could read ' + fmt(D.sensitivity.reduce((a, r) => a + r.n, 0)) + ' of those answers, and its log loss does not move: it is too small to use the block, which is exactly the failure this test exists to expose.';
+table($('sens'), [
+  {label: 'Task', key: 'task'}, {label: 'Answers', num: true, key: 'n'},
+  {label: 'Log loss, true HCP', num: true, render: r => r.logloss_true_hcp.toFixed(3)},
+  {label: 'Log loss, shuffled HCP', num: true, render: r => r.logloss_shuffled_hcp.toFixed(3)},
+  {label: 'Relative rise', num: true, render: r => (100 * r.relative_rise).toFixed(1) + '%'},
+  {label: 'Mean probability shift', num: true, render: r => r.mean_abs_prob_shift.toFixed(3)},
+], D.sensitivity);
+$('foot').textContent = 'Generated ' + D.generated + ' from outputs/dummy by scripts/make_walkthrough.py. Data window ' + D.data.start + ' to ' + D.data.end + '.';
+</script>
+</body>
+</html>

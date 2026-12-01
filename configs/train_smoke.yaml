@@ -1,0 +1,22 @@
+# Smoke test: a tiny random-weight transformer with a tokenizer trained on the examples.
+# It proves the training, masking and scoring code paths run end to end on a CPU.
+# It says nothing about how Qwen3.5 4B will perform.
+data_dir: outputs/dummy
+out_dir: outputs/smoke
+seed: 0
+model: {name: smoke, layers: 3, dim: 128, heads: 4, vocab: 4000}
+max_len: 1280                 # tokens; longer examples are dropped (about a quarter of the dummy set)
+context_lm_weight: 0.0        # ablation in the methods doc: 0.1
+batch_size: 4
+grad_accum: 1
+lr: 0.002
+weight_decay: 0.0
+lr_warmup: 0.05
+epochs: 1
+max_steps: 500
+limit_train: 6000
+limit_val: 200
+log_every: 20
+eval_every: 100
+curriculum: {warm_frac: 0.1, support_share: 0.6}
+max_new_tokens: 64

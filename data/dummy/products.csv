@@ -1,0 +1,44 @@
+product,molecule,cls,route,freq,kind,originator,reference,launch,hcpcs,indications,ndc
+Humira,adalimumab,TNFi,SC,q2w,advanced,True,,2015-01-01,,RA;PsA;axSpA;PsO;HS;UC;CD,19371638354
+Hadlima,adalimumab,TNFi,SC,q2w,advanced,False,Humira,2023-07-01,,RA;PsA;axSpA;PsO;HS;UC;CD,20698520280
+Hyrimoz,adalimumab,TNFi,SC,q2w,advanced,False,Humira,2023-07-01,,RA;PsA;axSpA;PsO;HS;UC;CD,26346984189
+Enbrel,etanercept,TNFi,SC,weekly,advanced,True,,2015-01-01,,RA;PsA;axSpA;PsO,22312099433
+Remicade,infliximab,TNFi,IV,q8w,advanced,True,,2015-01-01,J1745,RA;PsA;axSpA;PsO;UC;CD,27223778123
+Cosentyx,secukinumab,IL-17,SC,q4w,advanced,True,,2015-01-01,,PsO;PsA;axSpA;HS,17773316739
+Taltz,ixekizumab,IL-17,SC,q4w,advanced,True,,2015-01-01,,PsO;PsA;axSpA,25583656026
+Bimzelx,bimekizumab,IL-17,SC,q8w,advanced,True,,2023-11-01,,PsO;PsA;axSpA;HS,17561370853
+Skyrizi,risankizumab,IL-23,SC,q12w,advanced,True,,2015-01-01,,PsO;PsA;CD;UC,89342960023
+Tremfya,guselkumab,IL-23,SC,q8w,advanced,True,,2015-01-01,,PsO;PsA;UC;CD,93854929367
+Omvoh,mirikizumab,IL-23,SC,q4w,advanced,True,,2023-11-01,,UC;CD,93002839196
+Stelara,ustekinumab,IL-12/23,SC,q8w,advanced,True,,2015-01-01,,PsO;PsA;CD;UC,10742814515
+Wezlana,ustekinumab,IL-12/23,SC,q8w,advanced,False,Stelara,2025-01-15,,PsO;PsA;CD;UC,10719962473
+Actemra,tocilizumab,IL-6,SC,weekly,advanced,True,,2015-01-01,,RA,20210043021
+Kevzara,sarilumab,IL-6,SC,q2w,advanced,True,,2015-01-01,,RA,17529211089
+Rinvoq,upadacitinib,JAK,oral,daily,advanced,True,,2015-01-01,,RA;PsA;axSpA;AD;UC;CD,16618764995
+Xeljanz,tofacitinib,JAK,oral,twice daily,advanced,True,,2015-01-01,,RA;PsA;axSpA;UC,20888730160
+Olumiant,baricitinib,JAK,oral,daily,advanced,True,,2015-01-01,,RA,15834549147
+Orencia,abatacept,T-cell costim,SC,weekly,advanced,True,,2015-01-01,,RA;PsA,11526172434
+Dupixent,dupilumab,IL-4/13,SC,q2w,advanced,True,,2015-01-01,,AD,24623887900
+Adbry,tralokinumab,IL-13,SC,q2w,advanced,True,,2015-01-01,,AD,21943159722
+Ebglyss,lebrikizumab,IL-13,SC,q4w,advanced,True,,2024-10-01,,AD,21544056018
+Entyvio,vedolizumab,Integrin,IV,q8w,advanced,True,,2015-01-01,J3380,UC;CD,15364270841
+Zeposia,ozanimod,S1P,oral,daily,advanced,True,,2015-01-01,,UC,24007048544
+Velsipity,etrasimod,S1P,oral,daily,advanced,True,,2023-11-01,,UC,14249787799
+Sotyktu,deucravacitinib,TYK2,oral,daily,advanced,True,,2015-01-01,,PsO,22022099576
+Otezla,apremilast,PDE4,oral,twice daily,advanced,True,,2015-01-01,,PsO;PsA,22755394934
+methotrexate,methotrexate,csDMARD,oral,,conventional,True,,2015-01-01,,RA;PsA;PsO;CD,16196779752
+hydroxychloroquine,hydroxychloroquine,csDMARD,oral,,conventional,True,,2015-01-01,,RA,15458871621
+sulfasalazine,sulfasalazine,csDMARD,oral,,conventional,True,,2015-01-01,,RA;axSpA;UC,11919292551
+leflunomide,leflunomide,csDMARD,oral,,conventional,True,,2015-01-01,,RA;PsA,13156487925
+azathioprine,azathioprine,immunomodulator,oral,,conventional,True,,2015-01-01,,UC;CD,23915082330
+mesalamine,mesalamine,5-ASA,oral,,conventional,True,,2015-01-01,,UC,86935650718
+budesonide,budesonide,GI steroid,oral,,conventional,True,,2015-01-01,,CD;UC,27030989892
+naproxen,naproxen,NSAID,oral,,conventional,True,,2015-01-01,,axSpA,46206917880
+clobetasol,clobetasol,topical steroid,topical,,conventional,True,,2015-01-01,,PsO;AD;HS,14326646918
+tacrolimus ointment,tacrolimus ointment,topical calcineurin inhibitor,topical,,conventional,True,,2015-01-01,,AD,18481036739
+doxycycline,doxycycline,oral antibiotic,oral,,conventional,True,,2015-01-01,,HS,14873488982
+prednisone,prednisone,systemic steroid,oral,,steroid,True,,2015-01-01,,RA;PsA;axSpA;PsO;AD;HS;UC;CD,26969814964
+atorvastatin,atorvastatin,statin,oral,,other,True,,2015-01-01,,,16934795039
+lisinopril,lisinopril,ACE inhibitor,oral,,other,True,,2015-01-01,,,19803556964
+metformin,metformin,antidiabetic,oral,,other,True,,2015-01-01,,,20694239266
+azithromycin,azithromycin,antibiotic,oral,,other,True,,2015-01-01,,,13883537228

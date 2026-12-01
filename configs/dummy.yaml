@@ -1,0 +1,48 @@
+# Build settings for the synthetic data. Values marked "doc:" show what the methods doc
+# proposes for the real national pull; the dummy data is far too small for those.
+data_dir: data/dummy
+out_dir: outputs/dummy
+seed: 11
+
+index_start: 2024-01-01        # every anchor has at least 12 months of history
+splits:
+  train_end: 2025-09-30
+  val_end: 2025-12-31          # test = after val_end, up to data end minus the label window
+
+cohort:
+  min_hcp_visits_12m: 10       # doc: 20
+  include_rx_only: false       # prescriptions with no matching Dx claim: open question in the doc
+
+holdout:
+  hcp_mod: 10                  # 1 in 10 HCPs never appear in train
+  patient_mod: 10              # 1 in 10 patients never appear in train
+
+views:                         # share of examples per context view
+  full: 0.6
+  no_exemplars: 0.1
+  patient_only: 0.1
+  summary_dropout: 0.1
+  name_dropout: 0.1
+data_lag:
+  share: 0.3                   # examples that lose their most recent days of claims
+  min_days: 14
+  max_days: 30
+exemplars_k: 8
+
+budget:
+  train_examples: 24000        # doc: 5-7M contexts
+  floor: 150                   # doc: 20,000
+  eval_per_task: 150
+  knowledge_per_task: 150
+  max_renderings_per_visit: 8  # doc: 4; decision visits are scarce in the dummy data
+  rare_threshold: 0.05         # below this prevalence, keep all positives and 9 negatives per positive
+
+gate:                          # a yes/no task trains only above these positive counts
+  train_positives: 40          # doc: 2,000
+  test_positives: 8            # doc: 300
+
+family_weights: {A: 18, B: 13, C: 6, D: 12, K: 12, E: 8, L: 9, G: 6, F: 4, H: 6, I: 3, J: 3}
+
+chain:
+  share_of_family_A: 0.35      # part of family A's budget spent on visit chains
+  oversample_decision_rich: 4  # starts, switches and dose changes; importance weight is stored

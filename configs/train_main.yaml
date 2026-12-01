@@ -1,0 +1,18 @@
+# Main run: full fine-tune of the language-model weights (no `lora` block). NOT run here.
+data_dir: outputs/national
+out_dir: outputs/main
+seed: 0
+model: {name: Qwen/Qwen3.5-4B, dtype: bfloat16, device_map: auto}
+max_len: 12000
+context_lm_weight: 0.0
+batch_size: 2
+grad_accum: 32
+lr: 0.00002
+weight_decay: 0.01
+lr_warmup: 0.03
+epochs: 1
+log_every: 50
+eval_every: 2000
+limit_val: 2000
+curriculum: {warm_frac: 0.1, support_share: 0.6}
+max_new_tokens: 96

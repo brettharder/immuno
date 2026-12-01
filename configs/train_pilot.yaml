@@ -1,0 +1,20 @@
+# Pilot on Qwen3.5 4B with LoRA. NOT run in this repo's verification: it needs a GPU and
+# access to the model weights. Check the notes in README.md before the first run.
+data_dir: outputs/dummy        # point at the real build output
+out_dir: outputs/pilot
+seed: 0
+model: {name: Qwen/Qwen3.5-4B, dtype: bfloat16, device_map: auto}
+lora: {r: 64, alpha: 128, dropout: 0.05, target_modules: all-linear}
+max_len: 12000                 # tokens; over-long examples are dropped, not truncated
+context_lm_weight: 0.0
+batch_size: 2
+grad_accum: 16
+lr: 0.0001
+weight_decay: 0.0
+lr_warmup: 0.03
+epochs: 1
+log_every: 20
+eval_every: 500
+limit_val: 500
+curriculum: {warm_frac: 0.1, support_share: 0.6}
+max_new_tokens: 96

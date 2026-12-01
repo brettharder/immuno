@@ -1,0 +1,61 @@
+task,horizon,family,name,answer,tier,n_train,pos_train,prev_train,n_val,pos_val,prev_val,n_test,pos_test,prev_test,prev_rheum,prev_derma,prev_gastr,top_label,top_label_share,status
+A1,0,A,Action type of the visit,MC,1,16807,944.0,0.0562,3669,181.0,0.0493,11043,593.0,0.0537,0.0531,0.0632,0.0504,NONE,0.502,train
+A10,0,A,Systemic steroid prescribed,BIN,1,16807,1091.0,0.0649,3669,238.0,0.0649,11043,659.0,0.0597,0.0586,0.0635,0.0714,,,train
+A11,0,A,Full visit record,GEN,1,16807,,,3669,,,11043,,,,,,Dx K51.90 ulcerative colitis; Z79.899 long-term drug therapy | Px 99213 office visit | Rx none,0.039,train
+A12,0,A,Number of I&I prescriptions written,COUNT,1,16807,799.0,0.0475,3669,196.0,0.0534,11043,417.0,0.0378,0.0465,0.0522,0.0429,,,train
+A2,0,A,Any I&I treatment written or administered,BIN,1,16807,8368.0,0.4979,3669,1816.0,0.495,11043,4749.0,0.43,0.5168,0.4836,0.4999,,,train
+A3,0,A,Any advanced therapy written or administered,BIN,1,16807,4026.0,0.2395,3669,879.0,0.2396,11043,2629.0,0.2381,0.2421,0.245,0.2313,,,train
+A4,0,A,A therapy new to this patient is written,BIN,1,16807,2036.0,0.1211,3669,414.0,0.1128,11043,869.0,0.0787,0.1194,0.1306,0.1116,,,train
+A6,0,A,Diagnosis categories coded,MULTI,1,16807,,,3669,,,11043,,,,,,,,train
+A8,0,A,Procedure categories billed,MULTI,1,16807,,,3669,,,11043,,,,,,,,train
+B1,0,B,Class of the advanced therapy started or switched to,MC,1,944,,,181,,,593,,,,,,TNFi,0.386,train
+B13,0,B,Will a drug described only by attributes be prescribed,BIN,1,3776,944.0,0.25,724,181.0,0.25,2372,593.0,0.25,0.25,0.25,0.25,,,train
+B4,0,B,"Product chosen, open candidate set",MC,1,944,,,181,,,593,,,,,,Remicade,0.125,train
+B5,0,B,Will {product} be prescribed at this visit,BIN,1,3776,944.0,0.25,724,181.0,0.25,2372,593.0,0.25,0.25,0.25,0.25,,,train
+B6,0,B,Will a {class} be prescribed at this visit,BIN,1,1888,944.0,0.5,362,181.0,0.5,1186,593.0,0.5,0.5,0.5,0.5,,,train
+C1,0,C,First claim status,MC,1,815,225.0,0.2761,162,35.0,0.216,510,138.0,0.2706,0.2789,0.2864,0.2555,PAID,0.724,train
+C3,0,C,Time from written date to first paid fill,TIME,1,815,,,162,,,330,,,,,,,,train
+C4,0,C,Abandonment,BIN,1,815,94.0,0.1153,162,19.0,0.1173,450,50.0,0.1111,0.0895,0.1256,0.1189,,,train
+D1,30,D,Starts a first advanced therapy within H,BIN,1,10617,157.0,0.0148,1550,13.0,0.0084,5565,95.0,0.0171,0.0113,0.0203,0.0121,,,train
+D1,90,D,Starts a first advanced therapy within H,BIN,1,9443,684.0,0.0724,42,4.0,0.0952,4206,267.0,0.0635,0.06,0.0996,0.0559,,,train
+D1,180,D,Starts a first advanced therapy within H,BIN,1,7603,1252.0,0.1647,0,,,2023,256.0,0.1265,0.1364,0.2159,0.1369,,,train
+D2,30,D,Switches advanced therapy within H,BIN,1,7972,34.0,0.0043,1383,6.0,0.0043,5593,27.0,0.0048,0.0066,0.0025,0.0049,,,eval only (below gate)
+D2,90,D,Switches advanced therapy within H,BIN,1,6955,266.0,0.0382,38,1.0,0.0263,4032,161.0,0.0399,0.0408,0.0359,0.0396,,,train
+D2,180,D,Switches advanced therapy within H,BIN,1,5459,523.0,0.0958,0,,,1808,179.0,0.099,0.1018,0.0957,0.0911,,,train
+D3,30,D,Discontinues the current advanced therapy within H,BIN,1,7917,172.0,0.0217,1377,28.0,0.0203,4032,87.0,0.0216,0.0246,0.0219,0.0191,,,train
+D3,90,D,Discontinues the current advanced therapy within H,BIN,1,6868,196.0,0.0285,37,0.0,0.0,2569,66.0,0.0257,0.03,0.0282,0.0278,,,train
+D3,180,D,Discontinues the current advanced therapy within H,BIN,1,5323,159.0,0.0299,0,,,459,13.0,0.0283,0.0284,0.0298,0.0312,,,train
+D7,180,D,Time to next visit with this HCP,TIME,1,13208,496.0,0.0376,0,,,4503,150.0,0.0333,0.0374,0.0378,0.0375,,,train
+D9,30,D,Systemic steroid burst within H,BIN,1,18596,774.0,0.0416,2936,103.0,0.0351,11160,420.0,0.0376,0.0391,0.0396,0.0458,,,train
+D9,90,D,Systemic steroid burst within H,BIN,1,16404,1370.0,0.0835,80,15.0,0.1875,8238,653.0,0.0793,0.0736,0.0858,0.0884,,,train
+D9,180,D,Systemic steroid burst within H,BIN,1,13065,1952.0,0.1494,0,,,3831,556.0,0.1451,0.1322,0.1497,0.1622,,,train
+E1,30,E,Number of advanced-therapy starts in H,COUNT,2,2544,,,449,,,1200,,,,,,,,train
+E1,90,E,Number of advanced-therapy starts in H,COUNT,2,2415,,,149,,,1050,,,,,,,,train
+E1,180,E,Number of advanced-therapy starts in H,COUNT,2,2026,,,0,,,600,,,,,,,,train
+E11,180,E,Top three products among new advanced prescriptions in H,RANK,2,193,,,0,,,79,,,,,,,,train
+E2,90,E,Share of {class} among new advanced prescriptions in H,ORD,2,798,,,40,,,396,,,,,,,,train
+E2,180,E,Share of {class} among new advanced prescriptions in H,ORD,2,1680,,,0,,,546,,,,,,,,train
+E3,90,E,Top class among new advanced prescriptions in H,MC,2,266,,,15,,,137,,,,,,TNFi,0.462,train
+E3,180,E,Top class among new advanced prescriptions in H,MC,2,616,,,0,,,184,,,,,,TNFi,0.521,train
+E4,90,E,First ever prescription of {product} within H,BIN,2,2409,149.0,0.0619,149,7.0,0.047,1006,39.0,0.0388,0.044,0.0763,0.0588,,,train
+E4,180,E,First ever prescription of {product} within H,BIN,2,2020,229.0,0.1134,0,,,596,45.0,0.0755,0.0857,0.1259,0.1221,,,train
+F1,0,F,Specialty,MC,support,2673,,,449,,,1350,,,,,,Dermatology,0.415,train
+F2,0,F,Hidden class-share line,ORD,support,1055,,,234,,,680,,,,,,,,train
+G1,0,G,Which of two HCPs wrote this visit,MC,2,944,,,181,,,593,,,,,,,,train
+G7,90,G,Which of four HCPs has the most new advanced prescriptions next quarter,MC,2,1626,,,101,,,667,,,,,,,,train
+H1,0,H,Current advanced therapy at index,MC,support,19992,8599.0,0.4301,4380,2038.0,0.4653,13374,6732.0,0.5034,0.4044,0.4893,0.3821,none,0.57,train
+H11,0,H,Treatment-experience segment at index,MC,support,19992,,,4380,,,13374,,,,,,conventional only,0.508,train
+H2,0,H,Number of advanced molecules tried,COUNT,support,19992,1761.0,0.0881,4380,537.0,0.1226,13374,2026.0,0.1515,0.0892,0.0931,0.0814,,,train
+H4,0,H,Ever exposed to {class},BIN,support,19992,4729.0,0.2365,4380,1146.0,0.2616,13374,3770.0,0.2819,0.2231,0.2646,0.2147,,,train
+H8,0,H,New or established patient for this HCP,BIN,support,16807,1423.0,0.0847,3669,281.0,0.0766,11043,444.0,0.0402,0.0865,0.0871,0.0805,,,train
+I1,0,I,Continue the patient timeline,GEN,support,19290,,,4228,,,10869,,,,,,+0d LAB | CBC; metabolic panel,0.028,train
+J2,0,J,Product to class,MC,support,135,,,0,,,15,,,,,,TNFi,0.193,train
+J3,0,J,Is {product} indicated for {indication},BIN,support,135,68.0,0.5037,0,,,15,5.0,0.3333,,,,,,train
+J4,0,J,Biosimilar to reference product,MC,support,135,,,0,,,15,,,,,,Humira,0.756,train
+K1,180,K,Time to next I&I visit with any specialist,TIME,1,13209,162.0,0.0123,0,,,4517,54.0,0.012,0.0121,0.011,0.0138,,,train
+K4,90,K,Next refill is late,BIN,1,5001,708.0,0.1416,30,4.0,0.1333,2990,386.0,0.1291,0.1547,0.1452,0.1236,,,train
+K7,180,K,Persistent on a newly started therapy,BIN,1,492,37.0,0.0752,0,,,123,8.0,0.065,0.0917,0.058,0.0878,,,eval only (below gate)
+L1,90,L,New-to-brand prescriptions of {product} in H,COUNT,2,5327,,,365,,,2554,,,,,,,,train
+L2,90,L,Total prescriptions of {product} in H,COUNT,2,4511,,,312,,,2195,,,,,,,,train
+L6,90,L,Number of patients switching advanced therapy in H,COUNT,2,2415,,,149,,,1050,,,,,,,,train
+L6,180,L,Number of patients switching advanced therapy in H,COUNT,2,2026,,,0,,,600,,,,,,,,train

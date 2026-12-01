@@ -1,0 +1,13 @@
+plan_id,payer_type,pbm
+PLN01,Commercial,PBM_A
+PLN02,Commercial,PBM_B
+PLN03,Medicare,PBM_A
+PLN04,Commercial,PBM_A
+PLN05,Commercial,PBM_A
+PLN06,Medicaid,PBM_A
+PLN07,Commercial,PBM_A
+PLN08,Medicaid,PBM_C
+PLN09,Commercial,PBM_C
+PLN10,Commercial,PBM_C
+PLN11,Medicaid,PBM_D
+PLN12,Medicare,PBM_C

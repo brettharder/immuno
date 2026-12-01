@@ -1,0 +1,130 @@
+[
+ {
+  "task": "A1",
+  "n": 35,
+  "logloss_true_hcp": 2.3394,
+  "logloss_shuffled_hcp": 2.3393,
+  "relative_rise": -0.0001,
+  "mean_abs_prob_shift": 0.0006
+ },
+ {
+  "task": "A10",
+  "n": 26,
+  "logloss_true_hcp": 0.3684,
+  "logloss_shuffled_hcp": 0.3685,
+  "relative_rise": 0.0001,
+  "mean_abs_prob_shift": 0.0004
+ },
+ {
+  "task": "A12",
+  "n": 29,
+  "logloss_true_hcp": 0.7209,
+  "logloss_shuffled_hcp": 0.7212,
+  "relative_rise": 0.0003,
+  "mean_abs_prob_shift": 0.0004
+ },
+ {
+  "task": "A2",
+  "n": 64,
+  "logloss_true_hcp": 0.5973,
+  "logloss_shuffled_hcp": 0.5974,
+  "relative_rise": 0.0001,
+  "mean_abs_prob_shift": 0.0004
+ },
+ {
+  "task": "A3",
+  "n": 31,
+  "logloss_true_hcp": 0.5714,
+  "logloss_shuffled_hcp": 0.5714,
+  "relative_rise": 0.0001,
+  "mean_abs_prob_shift": 0.0004
+ },
+ {
+  "task": "A4",
+  "n": 29,
+  "logloss_true_hcp": 0.4369,
+  "logloss_shuffled_hcp": 0.4369,
+  "relative_rise": 0.0001,
+  "mean_abs_prob_shift": 0.0005
+ },
+ {
+  "task": "B1",
+  "n": 27,
+  "logloss_true_hcp": 1.8892,
+  "logloss_shuffled_hcp": 1.8919,
+  "relative_rise": 0.0014,
+  "mean_abs_prob_shift": 0.0006
+ },
+ {
+  "task": "B13",
+  "n": 22,
+  "logloss_true_hcp": 0.4857,
+  "logloss_shuffled_hcp": 0.4858,
+  "relative_rise": 0.0002,
+  "mean_abs_prob_shift": 0.0002
+ },
+ {
+  "task": "B2",
+  "n": 2,
+  "logloss_true_hcp": 0.9272,
+  "logloss_shuffled_hcp": 0.9281,
+  "relative_rise": 0.001,
+  "mean_abs_prob_shift": 0.0006
+ },
+ {
+  "task": "B4",
+  "n": 27,
+  "logloss_true_hcp": 2.5268,
+  "logloss_shuffled_hcp": 2.5271,
+  "relative_rise": 0.0001,
+  "mean_abs_prob_shift": 0.0005
+ },
+ {
+  "task": "B5",
+  "n": 24,
+  "logloss_true_hcp": 0.4689,
+  "logloss_shuffled_hcp": 0.4691,
+  "relative_rise": 0.0004,
+  "mean_abs_prob_shift": 0.0004
+ },
+ {
+  "task": "B6",
+  "n": 35,
+  "logloss_true_hcp": 0.9548,
+  "logloss_shuffled_hcp": 0.9539,
+  "relative_rise": -0.0009,
+  "mean_abs_prob_shift": 0.0005
+ },
+ {
+  "task": "C1",
+  "n": 30,
+  "logloss_true_hcp": 0.8259,
+  "logloss_shuffled_hcp": 0.8265,
+  "relative_rise": 0.0007,
+  "mean_abs_prob_shift": 0.0006
+ },
+ {
+  "task": "C3",
+  "n": 24,
+  "logloss_true_hcp": 1.0287,
+  "logloss_shuffled_hcp": 1.0289,
+  "relative_rise": 0.0001,
+  "mean_abs_prob_shift": 0.0007
+ },
+ {
+  "task": "C4",
+  "n": 23,
+  "logloss_true_hcp": 0.3312,
+  "logloss_shuffled_hcp": 0.3311,
+  "relative_rise": -0.0003,
+  "mean_abs_prob_shift": 0.0005
+ },
+ {
+  "task": "H8",
+  "n": 37,
+  "logloss_true_hcp": 1.3117,
+  "logloss_shuffled_hcp": 1.3119,
+  "relative_rise": 0.0001,
+  "mean_abs_prob_shift": 0.0004
+ }
+]

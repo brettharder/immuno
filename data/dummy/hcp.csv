@@ -1,0 +1,193 @@
+hcp_id,specialty,credential,grad_decade,setting,group_size,health_system,state,urbanicity
+H0001,Dermatology,NP,2000s,private group,2-5,False,FL,rural
+H0002,Gastroenterology,MD,2000s,private group,2-5,True,NJ,large metro
+H0003,Gastroenterology,MD,2000s,private group,11+,True,PA,small metro
+H0004,Rheumatology,MD,2000s,academic,2-5,True,TX,large metro
+H0005,Rheumatology,MD,1990s,private group,11+,True,CA,small metro
+H0006,Gastroenterology,NP,2000s,private group,11+,True,CA,large metro
+H0007,Rheumatology,MD,2010s,solo,1,True,OH,large metro
+H0008,Gastroenterology,MD,1980s,private group,2-5,True,IL,large metro
+H0009,Gastroenterology,MD,2000s,private group,2-5,True,TX,small metro
+H0010,Dermatology,MD,1980s,private group,2-5,False,CA,large metro
+H0011,Rheumatology,MD,2000s,hospital,2-5,True,CA,rural
+H0012,Rheumatology,MD,2010s,private group,6-10,True,PA,small metro
+H0013,Rheumatology,MD,1990s,private group,11+,True,NJ,large metro
+H0014,Dermatology,MD,1980s,solo,1,True,OH,small metro
+H0015,Dermatology,MD,2000s,private group,11+,True,OH,large metro
+H0016,Dermatology,NP,1990s,hospital,2-5,True,PA,large metro
+H0017,Gastroenterology,MD,1990s,private group,2-5,False,IL,large metro
+H0018,Gastroenterology,MD,2000s,solo,1,False,TX,small metro
+H0019,Dermatology,PA,2010s,private group,11+,False,OH,small metro
+H0020,Gastroenterology,MD,1990s,hospital,6-10,True,OH,small metro
+H0021,Rheumatology,MD,2000s,private group,6-10,True,FL,large metro
+H0022,Rheumatology,MD,1990s,academic,2-5,True,IL,small metro
+H0023,Dermatology,MD,1990s,private group,2-5,False,NY,large metro
+H0024,Rheumatology,MD,2010s,academic,11+,True,PA,small metro
+H0025,Rheumatology,NP,1980s,private group,2-5,True,TX,small metro
+H0026,Dermatology,MD,2010s,hospital,2-5,True,TX,large metro
+H0027,Dermatology,MD,1990s,private group,6-10,False,NJ,rural
+H0028,Gastroenterology,MD,2000s,academic,11+,True,TX,large metro
+H0029,Dermatology,MD,1990s,private group,2-5,True,IL,large metro
+H0030,Dermatology,MD,2010s,private group,6-10,False,NY,large metro
+H0031,Dermatology,MD,1990s,academic,2-5,True,CA,large metro
+H0032,Rheumatology,MD,1990s,private group,6-10,False,OH,large metro
+H0033,Rheumatology,MD,2000s,academic,11+,True,OH,large metro
+H0034,Rheumatology,MD,1990s,private group,6-10,True,PA,large metro
+H0035,Dermatology,MD,1990s,private group,11+,True,TX,large metro
+H0036,Rheumatology,MD,1990s,private group,6-10,True,NY,large metro
+H0037,Dermatology,MD,1990s,private group,11+,False,FL,small metro
+H0038,Rheumatology,MD,1990s,academic,6-10,True,CA,small metro
+H0039,Gastroenterology,MD,2010s,solo,1,True,PA,large metro
+H0040,Rheumatology,MD,1990s,private group,2-5,True,NJ,large metro
+H0041,Rheumatology,MD,1990s,solo,1,True,CA,large metro
+H0042,Gastroenterology,MD,2000s,hospital,6-10,True,TX,small metro
+H0043,Dermatology,MD,1990s,private group,2-5,True,CA,small metro
+H0044,Gastroenterology,MD,2000s,private group,6-10,False,TX,large metro
+H0045,Dermatology,MD,2010s,solo,1,False,CA,large metro
+H0046,Gastroenterology,NP,1990s,hospital,11+,True,CA,small metro
+H0047,Rheumatology,MD,2010s,academic,11+,True,OH,large metro
+H0048,Dermatology,MD,1990s,private group,6-10,True,PA,small metro
+H0049,Dermatology,NP,1990s,private group,11+,False,PA,large metro
+H0050,Gastroenterology,MD,2010s,hospital,11+,True,FL,large metro
+H0051,Dermatology,NP,1980s,hospital,2-5,True,TX,small metro
+H0052,Dermatology,MD,2010s,private group,11+,True,NJ,large metro
+H0053,Rheumatology,MD,2000s,private group,2-5,False,FL,large metro
+H0054,Dermatology,MD,1990s,academic,2-5,True,FL,small metro
+H0055,Rheumatology,NP,2000s,hospital,2-5,True,CA,large metro
+H0056,Rheumatology,MD,2000s,private group,11+,False,NJ,small metro
+H0057,Gastroenterology,MD,1990s,private group,2-5,False,IL,large metro
+H0058,Dermatology,NP,2010s,academic,11+,True,OH,rural
+H0059,Gastroenterology,MD,2010s,private group,11+,True,CA,large metro
+H0060,Dermatology,MD,1990s,academic,2-5,True,TX,large metro
+H0061,Dermatology,MD,1990s,hospital,2-5,True,IL,large metro
+H0062,Dermatology,MD,2000s,private group,11+,True,FL,large metro
+H0063,Dermatology,MD,2000s,academic,6-10,True,TX,large metro
+H0064,Rheumatology,MD,2010s,private group,11+,False,NY,rural
+H0065,Dermatology,MD,2010s,solo,1,False,TX,small metro
+H0066,Rheumatology,MD,2000s,private group,6-10,False,OH,large metro
+H0067,Dermatology,MD,2000s,hospital,2-5,True,CA,large metro
+H0068,Rheumatology,MD,2000s,private group,11+,False,CA,small metro
+H0069,Gastroenterology,MD,2010s,academic,11+,True,TX,large metro
+H0070,Rheumatology,MD,2000s,hospital,2-5,True,CA,small metro
+H0071,Dermatology,MD,2010s,private group,6-10,False,NJ,large metro
+H0072,Rheumatology,NP,2000s,academic,2-5,True,NJ,large metro
+H0073,Gastroenterology,MD,2000s,solo,1,False,IL,rural
+H0074,Dermatology,MD,1990s,private group,2-5,False,TX,small metro
+H0075,Rheumatology,MD,2000s,private group,2-5,False,CA,small metro
+H0076,Gastroenterology,MD,2000s,private group,11+,False,TX,rural
+H0077,Gastroenterology,MD,1990s,private group,6-10,False,TX,large metro
+H0078,Gastroenterology,MD,1990s,private group,2-5,True,IL,small metro
+H0079,Dermatology,MD,2000s,solo,1,True,FL,large metro
+H0080,Rheumatology,MD,2010s,private group,11+,True,PA,large metro
+H0081,Rheumatology,MD,2010s,private group,11+,True,TX,small metro
+H0082,Gastroenterology,MD,2000s,private group,11+,False,NJ,small metro
+H0083,Dermatology,MD,2010s,private group,2-5,False,CA,small metro
+H0084,Rheumatology,MD,1990s,private group,2-5,True,NY,small metro
+H0085,Gastroenterology,MD,2000s,private group,6-10,True,CA,small metro
+H0086,Dermatology,NP,2010s,hospital,11+,True,IL,large metro
+H0087,Dermatology,NP,1990s,private group,2-5,False,PA,large metro
+H0088,Dermatology,PA,2010s,solo,1,False,OH,small metro
+H0089,Dermatology,MD,2000s,private group,6-10,False,IL,large metro
+H0090,Rheumatology,MD,1990s,solo,1,False,NY,large metro
+H0091,Rheumatology,MD,2010s,hospital,2-5,True,IL,large metro
+H0092,Gastroenterology,MD,2000s,solo,1,False,CA,large metro
+H0093,Dermatology,MD,2010s,private group,6-10,True,CA,small metro
+H0094,Dermatology,MD,1990s,academic,2-5,True,IL,small metro
+H0095,Rheumatology,MD,2000s,hospital,2-5,True,NY,large metro
+H0096,Gastroenterology,MD,1990s,hospital,6-10,True,NJ,large metro
+H0097,Rheumatology,MD,2000s,private group,6-10,False,NY,small metro
+H0098,Dermatology,MD,2010s,private group,2-5,False,OH,small metro
+H0099,Rheumatology,MD,2010s,hospital,2-5,True,OH,large metro
+H0100,Rheumatology,NP,2000s,hospital,2-5,True,NY,rural
+H0101,Gastroenterology,MD,2010s,solo,1,False,CA,small metro
+H0102,Dermatology,MD,1990s,academic,11+,True,OH,large metro
+H0103,Dermatology,MD,1990s,academic,11+,True,FL,large metro
+H0104,Dermatology,MD,1990s,private group,2-5,True,OH,large metro
+H0105,Gastroenterology,MD,2000s,private group,6-10,True,IL,large metro
+H0106,Rheumatology,NP,2000s,private group,6-10,False,PA,large metro
+H0107,Dermatology,NP,1990s,private group,2-5,True,IL,small metro
+H0108,Dermatology,MD,2010s,hospital,6-10,True,PA,large metro
+H0109,Dermatology,MD,2010s,private group,2-5,False,IL,small metro
+H0110,Dermatology,MD,1990s,private group,11+,False,NJ,small metro
+H0111,Gastroenterology,MD,2000s,private group,11+,True,TX,large metro
+H0112,Gastroenterology,NP,2000s,private group,11+,False,OH,small metro
+H0113,Rheumatology,MD,1990s,private group,6-10,True,PA,rural
+H0114,Gastroenterology,MD,1990s,hospital,11+,True,TX,small metro
+H0115,Rheumatology,MD,1990s,academic,11+,True,NJ,large metro
+H0116,Gastroenterology,MD,1980s,hospital,6-10,True,OH,large metro
+H0117,Gastroenterology,NP,2000s,academic,2-5,True,FL,large metro
+H0118,Rheumatology,PA,1990s,private group,6-10,False,FL,large metro
+H0119,Dermatology,MD,2000s,private group,2-5,False,NJ,large metro
+H0120,Gastroenterology,MD,2010s,solo,1,True,NY,large metro
+H0121,Rheumatology,NP,2010s,academic,11+,True,NJ,rural
+H0122,Dermatology,NP,1990s,academic,6-10,True,CA,large metro
+H0123,Gastroenterology,MD,2000s,hospital,11+,True,CA,small metro
+H0124,Dermatology,MD,2000s,private group,11+,False,TX,large metro
+H0125,Gastroenterology,PA,2010s,private group,2-5,False,CA,large metro
+H0126,Rheumatology,MD,2000s,academic,6-10,True,CA,small metro
+H0127,Rheumatology,MD,2010s,private group,2-5,True,NJ,large metro
+H0128,Dermatology,NP,2000s,private group,2-5,True,NJ,large metro
+H0129,Rheumatology,NP,2000s,private group,6-10,True,IL,small metro
+H0130,Rheumatology,MD,2010s,hospital,2-5,True,IL,small metro
+H0131,Gastroenterology,MD,2000s,hospital,11+,True,PA,large metro
+H0132,Dermatology,NP,2000s,private group,6-10,True,PA,small metro
+H0133,Rheumatology,MD,2010s,private group,11+,False,OH,large metro
+H0134,Rheumatology,MD,2000s,private group,11+,False,CA,large metro
+H0135,Gastroenterology,NP,2000s,private group,2-5,False,NY,large metro
+H0136,Dermatology,MD,2010s,private group,2-5,False,TX,small metro
+H0137,Gastroenterology,NP,2010s,solo,1,True,TX,large metro
+H0138,Dermatology,MD,2000s,academic,11+,True,CA,small metro
+H0139,Dermatology,MD,2010s,private group,2-5,False,NY,small metro
+H0140,Gastroenterology,PA,1980s,private group,2-5,False,FL,large metro
+H0141,Gastroenterology,MD,1990s,private group,2-5,False,NJ,rural
+H0142,Dermatology,MD,2000s,solo,1,False,NY,large metro
+H0143,Dermatology,MD,2010s,hospital,11+,True,IL,large metro
+H0144,Gastroenterology,MD,1990s,private group,6-10,False,NY,large metro
+H0145,Dermatology,MD,1990s,private group,2-5,False,OH,small metro
+H0146,Gastroenterology,MD,2000s,private group,11+,False,IL,large metro
+H0147,Rheumatology,MD,2000s,academic,2-5,True,FL,large metro
+H0148,Dermatology,PA,2010s,private group,2-5,False,IL,large metro
+H0149,Dermatology,MD,2000s,private group,6-10,False,PA,small metro
+H0150,Gastroenterology,MD,2010s,private group,2-5,False,CA,small metro
+PCP001,Primary care,MD,2000s,private group,2-5,False,CA,large metro
+PCP002,Primary care,MD,2000s,private group,2-5,False,NJ,large metro
+PCP003,Primary care,MD,2000s,private group,2-5,False,PA,large metro
+PCP004,Primary care,MD,2000s,private group,2-5,False,FL,large metro
+PCP005,Primary care,MD,2000s,private group,2-5,False,NY,large metro
+PCP006,Primary care,MD,2000s,private group,2-5,False,TX,large metro
+PCP007,Primary care,MD,2000s,private group,2-5,False,NJ,large metro
+PCP008,Primary care,MD,2000s,private group,2-5,False,OH,large metro
+PCP009,Primary care,MD,2000s,private group,2-5,False,FL,large metro
+PCP010,Primary care,MD,2000s,private group,2-5,False,TX,large metro
+PCP011,Primary care,MD,2000s,private group,2-5,False,OH,large metro
+PCP012,Primary care,MD,2000s,private group,2-5,False,NY,large metro
+PCP013,Primary care,MD,2000s,private group,2-5,False,CA,large metro
+PCP014,Primary care,MD,2000s,private group,2-5,False,NY,large metro
+PCP015,Primary care,MD,2000s,private group,2-5,False,FL,large metro
+PCP016,Primary care,MD,2000s,private group,2-5,False,TX,large metro
+PCP017,Primary care,MD,2000s,private group,2-5,False,OH,large metro
+PCP018,Primary care,MD,2000s,private group,2-5,False,FL,large metro
+PCP019,Primary care,MD,2000s,private group,2-5,False,NJ,large metro
+PCP020,Primary care,MD,2000s,private group,2-5,False,FL,large metro
+PCP021,Primary care,MD,2000s,private group,2-5,False,OH,large metro
+PCP022,Primary care,MD,2000s,private group,2-5,False,TX,large metro
+PCP023,Primary care,MD,2000s,private group,2-5,False,OH,large metro
+PCP024,Primary care,MD,2000s,private group,2-5,False,IL,large metro
+PCP025,Primary care,MD,2000s,private group,2-5,False,NJ,large metro
+PCP026,Primary care,MD,2000s,private group,2-5,False,IL,large metro
+PCP027,Primary care,MD,2000s,private group,2-5,False,FL,large metro
+PCP028,Primary care,MD,2000s,private group,2-5,False,IL,large metro
+PCP029,Primary care,MD,2000s,private group,2-5,False,FL,large metro
+PCP030,Primary care,MD,2000s,private group,2-5,False,NY,large metro
+PCP031,Primary care,MD,2000s,private group,2-5,False,OH,large metro
+PCP032,Primary care,MD,2000s,private group,2-5,False,FL,large metro
+PCP033,Primary care,MD,2000s,private group,2-5,False,OH,large metro
+PCP034,Primary care,MD,2000s,private group,2-5,False,PA,large metro
+PCP035,Primary care,MD,2000s,private group,2-5,False,TX,large metro
+PCP036,Primary care,MD,2000s,private group,2-5,False,IL,large metro
+PCP037,Primary care,MD,2000s,private group,2-5,False,OH,large metro
+PCP038,Primary care,MD,2000s,private group,2-5,False,TX,large metro
+PCP039,Primary care,MD,2000s,private group,2-5,False,IL,large metro
+PCP040,Primary care,MD,2000s,private group,2-5,False,PA,large metro
+LAB001,Laboratory,,,hospital,,True,PA,large metro
+ER001,Emergency medicine,,,hospital,,True,PA,large metro
